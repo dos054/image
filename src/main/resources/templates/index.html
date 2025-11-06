@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>상품 선택</title>
+</head>
+<body>
+    <h1>상품 선택</h1>
+    
+    <form action="/statistics" method="post">
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>선택</th>
+                    <th>ID</th>
+                    <th>상품명</th>
+                    <th>가격</th>
+                    <th>판매량</th>
+                    <th>리뷰수</th>
+                    <th>별점</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="product : ${products}">
+                    <td>
+                        <input type="checkbox" name="productIds" th:value="${product.id}">
+                    </td>
+                    <td th:text="${product.id}">1</td>
+                    <td th:text="${product.name}">iPhone 15 Pro</td>
+                    <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + '원'">1,200,000원</td>
+                    <td th:text="${product.quantitySold} + '개'">45개</td>
+                    <td th:text="${product.reviewCount} + '개'">380개</td>
+                    <td th:text="${product.rating}">4.8</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <br>
+        <button type="submit">선택한 상품 통계 보기</button>
+    </form>
+</body>
+</html>
